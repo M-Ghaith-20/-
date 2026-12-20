@@ -1,0 +1,6 @@
+{
+  "name": "منصة مدار التعليمية",
+  "description": "منصة تعليمية وإدارية سعودية ذكية متعددة المدارس (Multi-Tenant SaaS) متكاملة مع المنهج السعودي الرسمي، نظام الاختبارات EduForms، تلخيص NotebookLM، بوت تيليجرام، ومساعد الذكاء الاصطناعي «مدار الذكي».",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,225 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Public/contextual account profile for platform users scoped by school and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["super_admin", "school_admin", "teacher", "student", "parent"] },
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 60 },
+        "className": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["active", "pending", "suspended"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "schoolId", "status", "createdAt", "updatedAt"]
+    },
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Strictly isolated PII record for a user (email, phone, nationalId).",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "ownerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["email", "ownerUid"]
+    },
+    "School": {
+      "title": "School",
+      "description": "A tenant school workspace in the multi-tenant SaaS platform.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "type": { "type": "string", "enum": ["حكومية", "أهلية", "عالمية"] },
+        "stage": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 80 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "principalUid": { "type": "string", "maxLength": 128 },
+        "academicYear": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["active", "suspended", "pending"] },
+        "plan": { "type": "string", "enum": ["أساسية", "متقدمة", "احترافية", "مخصصة"] },
+        "aiQuota": { "type": "integer" },
+        "classCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "type", "stage", "city", "principalName", "principalUid", "academicYear", "status", "createdAt", "updatedAt"]
+    },
+    "SchoolRequest": {
+      "title": "SchoolRequest",
+      "description": "Principal application to create a new school tenant reviewed by the platform owner.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "maxLength": 160 },
+        "schoolType": { "type": "string", "enum": ["حكومية", "أهلية", "عالمية"] },
+        "stage": { "type": "string", "maxLength": 80 },
+        "city": { "type": "string", "maxLength": 80 },
+        "region": { "type": "string", "maxLength": 80 },
+        "principalName": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 30 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "requesterUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected", "needs_info"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "schoolType", "stage", "city", "principalName", "requesterUid", "status", "createdAt", "updatedAt"]
+    },
+    "SchoolMember": {
+      "title": "SchoolMember",
+      "description": "Teacher, student, or parent record strictly isolated under a school tenant.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["teacher", "student", "parent", "admin_staff"] },
+        "specialty": { "type": "string", "maxLength": 100 },
+        "gradeLevel": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 80 },
+        "studentCode": { "type": "string", "maxLength": 40 },
+        "subjects": { "type": "array" },
+        "assignedClasses": { "type": "array" },
+        "status": { "type": "string", "enum": ["active", "inactive"] },
+        "attendanceRate": { "type": "number" },
+        "gpa": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "fullName", "role", "status", "createdAt"]
+    },
+    "WeeklyPlan": {
+      "title": "WeeklyPlan",
+      "description": "Weekly lesson plan created by teachers, approved by principal, and broadcast via Telegram.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weekNumber": { "type": "integer" },
+        "subject": { "type": "string", "maxLength": 80 },
+        "gradeLevel": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 80 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "status": { "type": "string", "enum": ["draft", "pending_review", "approved", "sent"] },
+        "days": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "weekNumber", "subject", "gradeLevel", "className", "teacherName", "authorUid", "status", "createdAt", "updatedAt"]
+    },
+    "EduFormExam": {
+      "title": "EduFormExam",
+      "description": "Electronic exam inside the EduForms engine.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 180 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "gradeLevel": { "type": "string", "maxLength": 80 },
+        "className": { "type": "string", "maxLength": 80 },
+        "unitName": { "type": "string", "maxLength": 120 },
+        "teacherName": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "durationMinutes": { "type": "integer" },
+        "totalScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "published", "closed", "graded"] },
+        "questionCount": { "type": "integer" },
+        "dueDate": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "title", "subject", "gradeLevel", "className", "authorUid", "durationMinutes", "totalScore", "status", "createdAt"]
+    },
+    "ExamSubmission": {
+      "title": "ExamSubmission",
+      "description": "Student attempt and auto/AI graded submission for an EduForms exam.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "maxLength": 128 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "studentName": { "type": "string", "maxLength": 120 },
+        "score": { "type": "number" },
+        "totalScore": { "type": "number" },
+        "status": { "type": "string", "enum": ["submitted", "graded"] },
+        "submittedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "studentUid", "studentName", "score", "totalScore", "status", "submittedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Instant notification scoped to a school tenant or global platform.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 140 },
+        "body": { "type": "string", "maxLength": 500 },
+        "audience": { "type": "string", "enum": ["all", "admins", "teachers", "students", "parents"] },
+        "category": { "type": "string", "enum": ["exam", "plan", "telegram", "announcement", "approval"] },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "title", "body", "audience", "category", "authorUid", "createdAt"]
+    },
+    "LessonSummary": {
+      "title": "LessonSummary",
+      "description": "NotebookLM-style AI lesson summary and mind map exportable to PNG.",
+      "type": "object",
+      "properties": {
+        "schoolId": { "type": "string", "maxLength": 128 },
+        "subject": { "type": "string", "maxLength": 80 },
+        "gradeLevel": { "type": "string", "maxLength": 80 },
+        "lessonTitle": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "authorUid": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolId", "subject", "gradeLevel", "lessonTitle", "summary", "authorUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile document keyed by Firebase Auth UID."
+    },
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Split collection for private user PII."
+    },
+    "/schools/{schoolId}": {
+      "schema": { "$ref": "#/entities/School" },
+      "description": "Isolated tenant schools."
+    },
+    "/schoolRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/SchoolRequest" },
+      "description": "School creation requests awaiting Platform Owner approval."
+    },
+    "/schools/{schoolId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/SchoolMember" },
+      "description": "Teachers, students, parents, and staff scoped to a school."
+    },
+    "/schools/{schoolId}/weeklyPlans/{planId}": {
+      "schema": { "$ref": "#/entities/WeeklyPlan" },
+      "description": "Weekly plans for subjects and classes inside a school."
+    },
+    "/schools/{schoolId}/exams/{examId}": {
+      "schema": { "$ref": "#/entities/EduFormExam" },
+      "description": "EduForms electronic exams inside a school."
+    },
+    "/schools/{schoolId}/exams/{examId}/submissions/{submissionId}": {
+      "schema": { "$ref": "#/entities/ExamSubmission" },
+      "description": "Student submissions for an EduForms exam."
+    },
+    "/schools/{schoolId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Real-time notifications scoped to a school."
+    },
+    "/schools/{schoolId}/lessonSummaries/{summaryId}": {
+      "schema": { "$ref": "#/entities/LessonSummary" },
+      "description": "Saved NotebookLM lesson summaries."
+    }
+  }
+}
